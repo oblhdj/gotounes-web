@@ -38,19 +38,21 @@ export function SubmitPlaceForm({ userId }: Props) {
 
     const { data: destinationData, error: destinationError } = await supabase
       .from("destinations")
-      .insert({
-        name,
-        region,
-        category,
-        description,
-        avg_price_tnd: avgPriceTnd ? Number(avgPriceTnd) : null,
-        safety_note: safetyNote || null,
-        delegation: delegation || null,
-        maps_link: mapsLink || null,
-        status: "draft",
-        is_verified: false,
-        submitted_by: userId,
-      })
+      .insert(
+        {
+          name,
+          region,
+          category,
+          description,
+          avg_price_tnd: avgPriceTnd ? Number(avgPriceTnd) : null,
+          safety_note: safetyNote || null,
+          delegation: delegation || null,
+          maps_link: mapsLink || null,
+          status: "draft",
+          is_verified: false,
+          submitted_by: userId,
+        } as never,
+      )
       .select("id")
       .single();
 

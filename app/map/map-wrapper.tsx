@@ -1,7 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 
-const MapClient = dynamic(() => import("@/components/map-client"), {
+const MapClient = dynamic(() => import("@/components/map-client").then((mod) => mod.MapClient), {
   ssr: false,
   loading: () => (
     <div className="flex h-full w-full items-center justify-center">

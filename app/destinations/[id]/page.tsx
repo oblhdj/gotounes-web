@@ -26,6 +26,7 @@ export default async function DestinationDetailPage({ params }: Props) {
   const user = await getCurrentUser();
   const favoriteIds = user ? await getFavoritesForUser(user.id) : [];
   const isFavorite = favoriteIds.includes(detail.destination.id);
+  const mapsLink = (detail.destination as { maps_link?: string | null }).maps_link ?? null;
 
   const gallery = detail.images.length
     ? detail.images.map((image) => image.url)
@@ -72,9 +73,9 @@ export default async function DestinationDetailPage({ params }: Props) {
             <span className="rounded-full bg-zinc-100 px-3 py-1 font-medium text-[#333]">
               {detail.destination.avg_price_tnd ?? "N/A"} TND
             </span>
-            {detail.destination.maps_link ? (
+            {mapsLink ? (
               <a
-                href={detail.destination.maps_link}
+                href={mapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-full bg-[#00A86B] px-3 py-1 text-sm font-medium text-white transition hover:bg-[#007a4f]"

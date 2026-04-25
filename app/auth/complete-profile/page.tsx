@@ -41,12 +41,20 @@ export default function CompleteProfilePage() {
     setLoading(true);
 
     const supabase = createSupabaseBrowserClient();
-    const user = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      setLoading(false);
+      router.replace("/auth");
+      return;
+    }
 
     await supabase.from("profiles").upsert({
-      id: user.data.user?.id,
+      id: user.id,
       display_name: displayName.trim(),
-      email: user.data.user?.email,
+      email: user.email ?? "",
     });
 
     router.replace("/");
