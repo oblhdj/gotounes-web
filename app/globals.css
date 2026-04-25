@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --color-sand: #f9f4e8;
+  --color-deep: #17323a;
+  --color-teal: #006a6a;
+  --color-coral: #ef6f3c;
+}
+
+@theme inline {
+  --color-background: var(--color-sand);
+  --color-foreground: var(--color-deep);
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-fraunces);
+}
+
+body {
+  background:
+    radial-gradient(circle at 90% 0%, rgba(239, 111, 60, 0.1), transparent 35%),
+    radial-gradient(circle at 0% 100%, rgba(0, 106, 106, 0.12), transparent 30%),
+    var(--color-sand);
+  color: var(--color-deep);
+  font-family: var(--font-manrope), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-fraunces), serif;
+}
+
+.leaflet-container {
+  z-index: 0;
+}
