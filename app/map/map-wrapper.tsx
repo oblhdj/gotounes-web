@@ -1,5 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
+import { ErrorBoundary } from "@/components/error-boundary";
 
 const MapClient = dynamic(() => import("@/components/map-client").then((mod) => mod.MapClient), {
   ssr: false,
@@ -21,5 +22,15 @@ type Place = {
 };
 
 export function MapWrapper({ places }: { places: Place[] }) {
-  return <MapClient places={places} />;
+  return (
+    <ErrorBoundary
+      fallback={
+        <div className="flex h-full w-full items-center justify-center text-[#666]">
+          Map failed to load. Please refresh the page.
+        </div>
+      }
+    >
+      <MapClient places={places} />
+    </ErrorBoundary>
+  );
 }

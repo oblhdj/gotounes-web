@@ -4,7 +4,9 @@ import { Shield } from "lucide-react";
 import { FavoritesToggle } from "@/components/favorites-toggle";
 import { ReportProblemModal } from "@/components/report-problem-modal";
 import { ReviewCard } from "@/components/review-card";
+import { ShareSpotButton } from "@/components/share-spot-button";
 import { getCurrentUser, getDestinationDetailById, getFavoritesForUser } from "@/lib/data";
+import { sanitizeExternalUrl } from "@/lib/validation";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -26,7 +28,11 @@ export default async function DestinationDetailPage({ params }: Props) {
   const user = await getCurrentUser();
   const favoriteIds = user ? await getFavoritesForUser(user.id) : [];
   const isFavorite = favoriteIds.includes(detail.destination.id);
-  const mapsLink = (detail.destination as { maps_link?: string | null }).maps_link ?? null;
+  // Sanitized at render too: rows created before validation existed (or written
+  // directly to the DB) could still hold a script-bearing URL.
+  const mapsLink = sanitizeExternalUrl(
+    (detail.destination as { maps_link?: string | null }).maps_link ?? null,
+  );
 
   const gallery = detail.images.length
     ? detail.images.map((image) => image.url)
@@ -93,6 +99,11 @@ export default async function DestinationDetailPage({ params }: Props) {
 
           <div className="flex flex-wrap items-center gap-2">
             <FavoritesToggle destinationId={detail.destination.id} isInitiallyFavorite={isFavorite} />
+            <ShareSpotButton
+              id={detail.destination.id}
+              name={detail.destination.name}
+              region={detail.destination.region}
+            />
             <ReportProblemModal destinationId={detail.destination.id} />
           </div>
         </article>
