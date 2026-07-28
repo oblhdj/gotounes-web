@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DestinationCard } from "@/components/destination-card";
 import { HomeSearchControls } from "@/components/home-search-controls";
 import { getCurrentUser, getDestinations } from "@/lib/data";
+import { CATEGORY_FILTER_OPTIONS as categories } from "@/lib/constants";
 
 type Props = {
   searchParams: Promise<{
@@ -9,8 +10,6 @@ type Props = {
     category?: string;
   }>;
 };
-
-const categories = ["all", "beach", "camp", "heritage", "food", "hike"] as const;
 
 function buildCategoryHref(category: string, query: string) {
   const params = new URLSearchParams();

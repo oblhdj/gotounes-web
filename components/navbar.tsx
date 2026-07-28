@@ -2,15 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Compass, Home, LogIn, Map, MapPinned, User, UserRoundCheck } from "lucide-react";
-import { createSupabaseBrowserClient } from "@/lib/supabase";
-
-type AuthState = {
-  email: string | null;
-  displayName: string | null;
-  avatarUrl: string | null;
-};
+import { useAuth } from "@/context/auth-context";
 
 const desktopLinks = [
   { href: "/", label: "Home" },
@@ -34,49 +28,12 @@ function isActive(pathname: string, href: string) {
 
 export function Navbar() {
   const pathname = usePathname();
-  const [auth, setAuth] = useState<AuthState>({ email: null, displayName: null, avatarUrl: null });
-
-  useEffect(() => {
-    const supabase = createSupabaseBrowserClient();
-
-    supabase.auth.getUser().then(async ({ data }) => {
-      const user = data.user;
-      if (!user) return;
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("display_name")
-        .eq("id", user.id)
-        .single();
-      setAuth({
-        email: user.email ?? null,
-        displayName: profile?.display_name ?? null,
-        avatarUrl: (user.user_metadata?.avatar_url as string | undefined) ?? null,
-      });
-    });
-
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session?.user) {
-        setAuth({ email: null, displayName: null, avatarUrl: null });
-        return;
-      }
-      supabase
-        .from("profiles")
-        .select("display_name")
-        .eq("id", session.user.id)
-        .single()
-        .then(({ data: profile }) => {
-          setAuth({
-            email: session.user.email ?? null,
-            displayName: profile?.display_name ?? null,
-            avatarUrl: (session.user.user_metadata?.avatar_url as string | undefined) ?? null,
-          });
-        });
-    });
-
-    return () => {
-      listener.subscription.unsubscribe();
-    };
-  }, []);
+  const { user, profile } = useAuth();
+  const auth = {
+    email: user?.email ?? null,
+    displayName: profile?.display_name ?? null,
+    avatarUrl: profile?.avatar_url ?? null,
+  };
 
   const initials = useMemo(() => {
     const name = auth.displayName || auth.email;

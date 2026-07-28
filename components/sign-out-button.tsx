@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
-import { createSupabaseBrowserClient } from "@/lib/supabase";
+import { useAuth } from "@/context/auth-context";
 
 type Props = {
   className?: string;
@@ -11,12 +11,12 @@ type Props = {
 
 export function SignOutButton({ className }: Props) {
   const router = useRouter();
+  const { signOut } = useAuth();
   const [loading, setLoading] = useState(false);
 
   async function onSignOut() {
     setLoading(true);
-    const supabase = createSupabaseBrowserClient();
-    await supabase.auth.signOut();
+    await signOut();
     router.replace("/auth");
     router.refresh();
   }

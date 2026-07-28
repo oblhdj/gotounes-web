@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { Navbar } from "@/components/navbar";
 import { SiteFooter } from "@/components/site-footer";
+import { AuthProvider } from "@/context/auth-context";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -15,8 +16,31 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "GoTounes | Travel Discovery in Tunisia",
-  description: "Discover verified destinations across Tunisia with maps, safety insights, and local reviews.",
+  title: 'GoTounes — Discover Tunisia. Safely.',
+  description: 'Every place manually verified. Real prices in TND. Safety scores. Discover Tunisia like a local.',
+  metadataBase: new URL('https://gotounes-web.vercel.app/'),
+  openGraph: {
+    title: 'GoTounes — Discover Tunisia. Safely.',
+    description: 'Every place manually verified. Real prices in TND. Safety scores. Discover Tunisia like a local.',
+    url: 'https://gotounes-web.vercel.app/',
+    siteName: 'GoTounes',
+    images: [
+      {
+        url: '/gotounes.jpg',
+        width: 1200,
+        height: 627,
+        alt: 'GoTounes — Travel Discovery for Tunisia',
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'GoTounes — Discover Tunisia. Safely.',
+    description: 'Every place manually verified. Real prices in TND. Safety scores.',
+    images: ['/gotounes.jpg'],
+  },
 };
 
 export default function RootLayout({
@@ -30,9 +54,11 @@ export default function RootLayout({
       className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[var(--color-sand)] pb-16 text-[var(--color-deep)] md:pb-0">
-        <Navbar />
-        <div className="flex-1">{children}</div>
-        <SiteFooter />
+        <AuthProvider>
+          <Navbar />
+          <div className="flex-1">{children}</div>
+          <SiteFooter />
+        </AuthProvider>
       </body>
     </html>
   );

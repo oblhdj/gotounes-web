@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CATEGORY_KEYS, POPULAR_REGIONS } from "@/lib/constants";
 
 type Props = {
   selectedRegion: string;
@@ -8,9 +9,6 @@ type Props = {
   minSafetyScore: number;
   sort: "top_rated" | "newest";
 };
-
-const REGIONS = ["Tunis", "Sfax", "Sousse", "Djerba", "Tozeur", "Kairouan"];
-const CATEGORIES = ["beach", "camp", "heritage", "food", "hike"];
 
 export function ExploreFilters({ selectedRegion, selectedCategories, minSafetyScore, sort }: Props) {
   return (
@@ -60,7 +58,7 @@ function FilterForm({ selectedRegion, selectedCategories, minSafetyScore, sort }
           className="w-full rounded-xl border border-black/20 px-3 py-2 text-sm"
         >
           <option value="all">All regions</option>
-          {REGIONS.map((region) => (
+          {POPULAR_REGIONS.map((region) => (
             <option key={region} value={region}>
               {region}
             </option>
@@ -71,7 +69,7 @@ function FilterForm({ selectedRegion, selectedCategories, minSafetyScore, sort }
       <fieldset>
         <legend className="mb-2 text-sm font-medium text-[#1A1A1A]">Category</legend>
         <div className="space-y-2">
-          {CATEGORIES.map((category) => (
+          {CATEGORY_KEYS.map((category) => (
             <label key={category} className="flex items-center gap-2 text-sm capitalize text-[#1A1A1A]">
               <input
                 type="checkbox"

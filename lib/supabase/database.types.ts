@@ -17,6 +17,8 @@ export type Database = {
           category: string | null;
           description: string | null;
           image_url: string | null;
+          delegation: string | null;
+          maps_link: string | null;
           created_at: string;
           is_verified: boolean | null;
           safety_score: number | null;
@@ -34,6 +36,8 @@ export type Database = {
           category?: string | null;
           description?: string | null;
           image_url?: string | null;
+          delegation?: string | null;
+          maps_link?: string | null;
           created_at?: string;
           is_verified?: boolean | null;
           safety_score?: number | null;
@@ -51,6 +55,8 @@ export type Database = {
           category?: string | null;
           description?: string | null;
           image_url?: string | null;
+          delegation?: string | null;
+          maps_link?: string | null;
           created_at?: string;
           is_verified?: boolean | null;
           safety_score?: number | null;
@@ -117,6 +123,8 @@ export type Database = {
           bio: string | null;
           location: string | null;
           avatar_url: string | null;
+          role: string | null;
+          is_banned: boolean | null;
         };
         Insert: {
           id: string;
@@ -126,6 +134,8 @@ export type Database = {
           bio?: string | null;
           location?: string | null;
           avatar_url?: string | null;
+          role?: string | null;
+          is_banned?: boolean | null;
         };
         Update: {
           id?: string;
@@ -135,6 +145,8 @@ export type Database = {
           bio?: string | null;
           location?: string | null;
           avatar_url?: string | null;
+          role?: string | null;
+          is_banned?: boolean | null;
         };
         Relationships: [];
       };

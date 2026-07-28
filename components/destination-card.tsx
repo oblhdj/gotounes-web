@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, Wallet } from "lucide-react";
 import { SafetyBadge } from "@/components/safety-badge";
+import { categoryChipClass } from "@/lib/constants";
 
 type DestinationCardProps = {
   id: string;
@@ -13,19 +14,6 @@ type DestinationCardProps = {
   safety_score: number | null;
   avg_price_tnd: number | null;
 };
-
-const categoryStyles: Record<string, string> = {
-  beach: "bg-sky-100 text-sky-700",
-  camp: "bg-emerald-100 text-emerald-700",
-  heritage: "bg-amber-100 text-amber-700",
-  food: "bg-orange-100 text-orange-700",
-  hike: "bg-rose-100 text-rose-700",
-};
-
-function getCategoryStyle(category: string | null) {
-  if (!category) return "bg-zinc-100 text-zinc-700";
-  return categoryStyles[category.toLowerCase()] ?? "bg-zinc-100 text-zinc-700";
-}
 
 export function DestinationCard({
   id,
@@ -67,7 +55,7 @@ export function DestinationCard({
 
         <div className="space-y-2">
           <div className="flex items-center justify-between text-sm">
-            <span className={`rounded-full px-3 py-1 ${getCategoryStyle(category)}`}>{category || "General"}</span>
+            <span className={`rounded-full px-3 py-1 ${categoryChipClass(category)}`}>{category || "General"}</span>
             <span className="inline-flex items-center gap-1 font-medium text-[#1A1A1A]">
               <Wallet size={15} />
               {avg_price_tnd ? `${avg_price_tnd} TND` : "Price N/A"}

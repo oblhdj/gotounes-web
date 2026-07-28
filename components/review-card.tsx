@@ -1,3 +1,5 @@
+import { formatDate } from "@/lib/utils";
+
 type Props = {
   display_name: string | null;
   rating: number;
@@ -11,11 +13,7 @@ function toStars(rating: number) {
 }
 
 export function ReviewCard({ display_name, rating, body, created_at }: Props) {
-  const formattedDate = new Date(created_at).toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
+  const formattedDate = formatDate(created_at);
 
   return (
     <article className="rounded-xl border border-black/10 bg-white p-4">

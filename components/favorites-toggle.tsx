@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Heart } from "lucide-react";
-import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { useAuth } from "@/context/auth-context";
 
 type Props = {
   destinationId: string;
@@ -10,6 +10,7 @@ type Props = {
 };
 
 export function FavoritesToggle({ destinationId, isInitiallyFavorite }: Props) {
+  const { user, client: supabase } = useAuth();
   const [isFavorite, setIsFavorite] = useState(isInitiallyFavorite);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -17,11 +18,6 @@ export function FavoritesToggle({ destinationId, isInitiallyFavorite }: Props) {
   async function onToggle() {
     setBusy(true);
     setError(null);
-    const supabase = getSupabaseBrowserClient();
-
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
 
     if (!user) {
       setError("Sign in to save favorites.");
