@@ -15,7 +15,7 @@ export default async function SubmitPage() {
         <h1 className="text-3xl font-semibold tracking-tight text-[#1A1A1A]">Submit a place</h1>
         <p className="mt-1 text-sm text-[#4a4a4a]">Share a destination and help travelers discover Tunisia.</p>
       </section>
-      <SubmitPlaceForm userId={user.id} />
+      <SubmitPlaceForm />
     </main>
   );
 }
