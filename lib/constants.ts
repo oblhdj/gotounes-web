@@ -1,3 +1,10 @@
+// ── Site ──────────────────────────────────────────────────────────────
+// Canonical public origin, used for sitemap, robots and share-card URLs.
+// Override with NEXT_PUBLIC_SITE_URL for preview deployments.
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://gotounes.me"
+).replace(/\/+$/, "");
+
 // ── Regions ───────────────────────────────────────────────────────────
 // The 24 Tunisian governorates — the canonical list used when submitting a place.
 export const GOVERNORATES = [

@@ -59,7 +59,16 @@ export default async function ProfilePage() {
             {displayName}
           </h1>
           <p className="mt-2 text-base text-[#5f5f5f]">{user.email}</p>
-          <p className="mt-2 text-sm text-[#7a7a7a]">{location}</p>
+          {dashboard.profile?.location ? (
+            <p className="mt-2 text-sm text-[#7a7a7a]">{location}</p>
+          ) : (
+            <a
+              href="#edit-profile"
+              className="mt-2 text-sm text-[#7a7a7a] underline-offset-4 hover:text-[#8b5a2b] hover:underline"
+            >
+              Add your location
+            </a>
+          )}
           {bio ? (
             <p className="mt-4 max-w-2xl text-sm italic leading-6 text-[#6c625a] sm:text-base">{bio}</p>
           ) : (

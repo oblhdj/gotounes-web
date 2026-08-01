@@ -40,8 +40,49 @@ export default async function DestinationDetailPage({ params }: Props) {
       ? [detail.destination.image_url]
       : ["/placeholder.svg"];
 
+  // Structured data lets search engines show this place as a rich result
+  // (name, rating, price) rather than a plain blue link.
+  const ratings = detail.reviews.map((review) => review.rating).filter(Boolean);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: detail.destination.name,
+    description: detail.destination.description || undefined,
+    image: gallery[0]?.startsWith("http") ? gallery[0] : undefined,
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: detail.destination.region || undefined,
+      addressCountry: "TN",
+    },
+    ...(detail.destination.lat && detail.destination.lng
+      ? {
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: detail.destination.lat,
+            longitude: detail.destination.lng,
+          },
+        }
+      : {}),
+    ...(ratings.length
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1),
+            reviewCount: ratings.length,
+          },
+        }
+      : {}),
+  };
+
   return (
     <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        // Escaping `<` prevents a place name from closing the script tag.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="relative h-64 w-full overflow-hidden rounded-2xl sm:h-80">
         <Image
           src={gallery[0]}

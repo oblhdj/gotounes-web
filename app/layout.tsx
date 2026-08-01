@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { Navbar } from "@/components/navbar";
 import { SiteFooter } from "@/components/site-footer";
+import { Analytics } from "@vercel/analytics/next";
 import { AuthProvider } from "@/context/auth-context";
+import { SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -18,11 +20,11 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: 'GoTounes — Discover Tunisia. Safely.',
   description: 'Every place manually verified. Real prices in TND. Safety scores. Discover Tunisia like a local.',
-  metadataBase: new URL('https://gotounes-web.vercel.app/'),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     title: 'GoTounes — Discover Tunisia. Safely.',
     description: 'Every place manually verified. Real prices in TND. Safety scores. Discover Tunisia like a local.',
-    url: 'https://gotounes-web.vercel.app/',
+    url: SITE_URL,
     siteName: 'GoTounes',
     images: [
       {
@@ -59,6 +61,7 @@ export default function RootLayout({
           <div className="flex-1">{children}</div>
           <SiteFooter />
         </AuthProvider>
+        <Analytics />
       </body>
     </html>
   );
