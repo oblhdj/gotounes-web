@@ -186,8 +186,10 @@ export async function getDestinationDetailById(id: string) {
   let profilesById = new Map<string, { display_name: string | null }>();
 
   if (userIds.length) {
+    // Reads the public view, not `profiles` — the table holds email addresses
+    // and is restricted to the owner and admins by RLS.
     const { data: profilesData } = await supabase
-      .from("profiles")
+      .from("public_profiles")
       .select("id,display_name")
       .in("id", userIds);
 

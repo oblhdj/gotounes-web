@@ -1,14 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
-import { safeInternalPath } from "@/lib/validation";
 
-// Centralized auth gate (the idiomatic Next.js "ProtectedRoute"). Runs only on
-// the routes listed in `config.matcher`. It also refreshes the Supabase session
-// cookies on each request so tokens don't silently expire during navigation.
+// Refreshes the Supabase session cookies on each request so tokens don't
+// silently expire while navigating.
 //
-// Page-level `getCurrentUser()` guards are kept as defense-in-depth and for
-// null-safety when a route needs `user.id`. Admin role checks stay in
-// `app/admin/data.ts` since they require a DB lookup this layer can't do.
+// This layer deliberately does NOT redirect. Authentication is enforced by the
+// pages themselves (`getCurrentUser()` in app/submit, app/profile,
+// app/favorites and app/admin), which read the session in the same request
+// context as the data they render. An earlier version redirected from here and
+// bounced signed-in users to /auth, so gating now lives in one place only.
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -29,17 +29,9 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/auth";
-    // Guard against open redirects when this value is later consumed.
-    redirectUrl.searchParams.set("redirect", safeInternalPath(request.nextUrl.pathname));
-    return NextResponse.redirect(redirectUrl);
-  }
+  // Touching getUser() is what triggers the refresh; the result is intentionally
+  // unused here.
+  await supabase.auth.getUser();
 
   return response;
 }
