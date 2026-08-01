@@ -67,7 +67,12 @@ export default async function ProfilePage() {
           )}
 
           {missingFields ? (
-            <p className="mt-3 text-sm text-[#8b5a2b]">Complete your profile →</p>
+            <a
+              href="#edit-profile"
+              className="mt-3 text-sm text-[#8b5a2b] underline-offset-4 hover:underline"
+            >
+              Complete your profile ({missingFields} {missingFields === 1 ? "item" : "items"} left) →
+            </a>
           ) : null}
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -83,12 +88,14 @@ export default async function ProfilePage() {
         </div>
       </section>
 
-      <ProfileInlineEditor
-        userId={user.id}
-        email={user.email ?? ""}
-        profile={dashboard.profile}
-        avatarInputId="profile-avatar-upload"
-      />
+      <div id="edit-profile" className="scroll-mt-24">
+        <ProfileInlineEditor
+          userId={user.id}
+          email={user.email ?? ""}
+          profile={dashboard.profile}
+          avatarInputId="profile-avatar-upload"
+        />
+      </div>
 
       <section className="space-y-4 rounded-[28px] border border-black/10 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex items-end justify-between gap-3">
